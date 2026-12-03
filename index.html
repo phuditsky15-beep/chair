@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You — สุขสันต์วันเกิดย้อนหลัง 🖤❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #070506;
+            --card-dark: #120d0f;
+            --crimson: #dc2626;
+            --crimson-bright: #ef4444;
+        }
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f5f5f5;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        .font-serif-en {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Deep cosmic crimson radial glow */
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 45%, rgba(185, 28, 28, 0.22) 0%, rgba(7, 5, 6, 1) 74%);
+        }
+
+        /* 3D Heart Galaxy & Sky Lanterns Fullscreen Canvases */
+        #galaxy-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            touch-action: none;
+        }
+        #lantern-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        /* Crimson Pulse Glow */
+        @keyframes pulseCrimson {
+            0%, 100% { box-shadow: 0 0 22px rgba(220, 38, 38, 0.45); }
+            50% { box-shadow: 0 0 42px rgba(239, 68, 68, 0.8); }
+        }
+        .glow-crimson {
+            animation: pulseCrimson 2.5s infinite;
+        }
+
+        /* Screen transitions */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+        .page-section.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* VIP Voucher Ticket Styling */
+        .vip-ticket {
+            background: linear-gradient(145deg, #181315 0%, #0d0a0b 100%);
+            border: 1px solid rgba(220, 38, 38, 0.38);
+            position: relative;
+        }
+        .vip-ticket::before, .vip-ticket::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background-color: #070506;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 1px solid rgba(220, 38, 38, 0.38);
+        }
+        .vip-ticket::before { left: -10px; }
+        .vip-ticket::after { right: -10px; }
+
+        /* Floating Pop-up Toast for Galaxy Tap */
+        @keyframes floatUpFade {
+            0% { opacity: 0; transform: translate(-50%, 10px) scale(0.85); }
+            20% { opacity: 1; transform: translate(-50%, 0px) scale(1.05); }
+            80% { opacity: 1; transform: translate(-50%, -22px) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -36px) scale(0.95); }
+        }
+        .galaxy-toast {
+            position: fixed;
+            z-index: 35;
+            pointer-events: none;
+            animation: floatUpFade 1.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="ambient-glow flex flex-col justify-between relative selection:bg-red-600 selection:text-white">
+
+    <!-- 3D Heart Galaxy & Floating Sky Lanterns Canvases -->
+    <canvas id="galaxy-canvas"></canvas>
+    <canvas id="lantern-canvas"></canvas>
+
+    <!-- =========================================================================
+         [แถบตัวบอกสถานะหน้า]
+         ========================================================================= -->
+    <header class="relative z-40 w-full max-w-xl mx-auto px-4 pt-4 flex items-center justify-center">
+        <!-- Progress Dots -->
+        <div class="flex items-center gap-2 bg-[#120d0f]/90 backdrop-blur-md border border-neutral-800 px-3.5 py-2.5 rounded-full mt-0.5">
+            <span id="dot-1" class="w-5 h-2 rounded-full bg-red-600 transition-all"></span>
+            <span id="dot-2" class="w-2 h-2 rounded-full bg-neutral-700 transition-all"></span>
+            <span id="dot-3" class="w-2 h-2 rounded-full bg-neutral-700 transition-all"></span>
+            <span id="dot-4" class="w-2 h-2 rounded-full bg-neutral-700 transition-all"></span>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         [พื้นที่แสดงเนื้อหาหลัก ทีละหน้า (Screen-by-Screen)]
+         ========================================================================= -->
+    <main class="relative z-30 flex-1 flex items-center justify-center w-full max-w-lg mx-auto px-4 py-4 pointer-events-none">
+
+        <!-- =====================================================================
+             หน้า 1: เปิดตัวกาแลคซีหัวใจ 3 มิติล้วน (Pure Touchscreen Heart Galaxy)
+             ===================================================================== -->
+        <section id="page-1" class="page-section active flex-col items-center justify-between text-center w-full min-h-[78vh] pointer-events-none">
+            <!-- Minimal Header Title -->
+            <div class="mt-2 px-4 py-2 pointer-events-none select-none">
+                <span class="font-serif-en italic tracking-widest text-amber-300/80 text-xs block">
+                    Touch the Heart Galaxy
+                </span>
+                <h1 class="text-xl sm:text-2xl font-bold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+                    จักรวาลหัวใจดวงนี้... ให้เธอคนเดียว 🖤❤️
+                </h1>
+            </div>
+
+            <div class="flex-1"></div>
+
+            <!-- Minimalist Gesture Hint & Subtle Reveal Pill -->
+            <div class="w-full flex flex-col items-center gap-2.5 pb-1">
+                <p id="galaxy-gesture-hint" class="pointer-events-none select-none text-[11px] sm:text-xs text-neutral-300/85 bg-[#0a0708]/60 backdrop-blur-sm px-4 py-1.5 rounded-full border border-white/10">
+                    ✨ แตะที่หัวใจเพื่อเล่น • ลากหมุน • จีบนิ้วซูม • แตะ 2 ครั้งเปลี่ยนสี
+                </p>
+
+                <button id="enter-card-pill" onclick="goToPage(2)" class="hidden pointer-events-auto glow-crimson px-6 py-3 bg-[#140b0e]/85 hover:bg-red-950/90 backdrop-blur-md border border-red-500/60 text-amber-200 hover:text-white text-xs sm:text-sm font-medium rounded-full transition-all duration-500 cursor-pointer">
+                    เปิดอ่านการ์ดข้างใน ❤️ →
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             หน้า 2: จดหมายอวยพรวันเกิดย้อนหลัง (Letter)
+             ===================================================================== -->
+        <section id="page-2" class="page-section pointer-events-auto flex-col items-center text-center w-full bg-[#120d0f]/92 backdrop-blur-md border border-red-950/70 p-6 sm:p-8 rounded-3xl shadow-2xl">
+            <span class="font-serif-en italic text-amber-400 text-sm tracking-widest">
+                Belated 22nd Birthday
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1 mb-6">
+                สุขสันต์วันเกิดย้อนหลังนะ <span class="text-red-500">ชะเอม</span> ❤️
+            </h2>
+
+            <!-- ข้อความคำขอโทษ -->
+            <div class="w-full bg-[#0a0708]/90 border border-neutral-800/90 p-6 sm:p-7 rounded-2xl text-center space-y-4 mb-6">
+                <p class="text-xs font-semibold text-red-400 uppercase tracking-wider">
+                    💌 ถึงชะเอม...
+                </p>
+                <p class="text-base sm:text-lg text-neutral-100 leading-relaxed font-normal py-2">
+                    "ขอโทษน้าที่ไม่ได้เตรียมของขวัญไว้ให้ เค้านึกไม่ออกจริงๆ ขอโทษที่ทำให้รู้สึกแย่"
+                </p>
+                <p class="text-right text-xs text-amber-400/90 font-medium pt-1">
+                    — จากคนที่รักชะเอมที่สุด
+                </p>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="w-full flex items-center justify-between gap-3">
+                <button onclick="goToPage(1)" class="px-5 py-3 bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 text-sm rounded-xl transition cursor-pointer">
+                    ← กาแลคซี
+                </button>
+                <button onclick="goToPage(3)" class="flex-1 py-3 px-6 bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 text-white font-semibold text-sm sm:text-base rounded-xl shadow-lg shadow-red-900/30 transition cursor-pointer">
+                    ไปหน้าถัดไป (เลือกของขวัญ) →
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             หน้า 3: คูปองไถ่โทษ VIP กดรับสิทธิ์ได้จริง (Interactive Vouchers)
+             ===================================================================== -->
+        <section id="page-3" class="page-section pointer-events-auto flex-col items-center w-full bg-[#120d0f]/92 backdrop-blur-md border border-red-950/70 p-6 sm:p-8 rounded-3xl shadow-2xl">
+            <div class="text-center mb-5">
+                <span class="text-xs font-semibold tracking-widest uppercase text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">
+                    VIP BLACK & RED PASS
+                </span>
+                <h2 class="text-2xl font-bold text-white mt-3">
+                    คูปองตามใจไถ่โทษที่มาช้า
+                </h2>
+                <p class="text-xs text-neutral-400 mt-1">
+                    กดจิ้มรับสิทธิ์ได้เลย แต่ละใบจะปล่อยโคมอธิษฐานให้เธอด้วย!
+                </p>
+            </div>
+
+            <div class="w-full space-y-3.5 mb-6" id="vouchers-container">
+                <!-- Voucher 1 -->
+                <div class="vip-ticket p-4 rounded-2xl flex items-center justify-between gap-3 transition-all">
+                    <div>
+                        <span class="text-[10px] font-bold tracking-wider uppercase text-red-400">NO. 01 • UNLIMITED</span>
+                        <h3 class="font-bold text-base sm:text-lg text-white">คูปองตามใจ 1 วันเต็ม</h3>
+                        <p class="text-xs text-neutral-400">ไปไหนก็ได้ กินอะไรก็ได้ เค้าตามใจทุกอย่าง ห้ามบ่น!</p>
+                    </div>
+                    <button onclick="claimVoucher(this, 'คูปองตามใจ 1 วันเต็ม')" class="shrink-0 px-3.5 py-2.5 bg-red-600 hover:bg-red-500 text-white text-xs font-semibold rounded-xl shadow transition cursor-pointer">
+                        เก็บเข้ากระเป๋า
+                    </button>
+                </div>
+
+                <!-- Voucher 2 -->
+                <div class="vip-ticket p-4 rounded-2xl flex items-center justify-between gap-3 transition-all">
+                    <div>
+                        <span class="text-[10px] font-bold tracking-wider uppercase text-amber-400">NO. 02 • DINING</span>
+                        <h3 class="font-bold text-base sm:text-lg text-white">มื้อพิเศษร้านไหนก็ได้</h3>
+                        <p class="text-xs text-neutral-400">จิ้มร้านโปรดมาได้เลย มื้อนี้เจ้ามือพร้อมเปย์ไม่อั้น</p>
+                    </div>
+                    <button onclick="claimVoucher(this, 'มื้อพิเศษร้านไหนก็ได้')" class="shrink-0 px-3.5 py-2.5 bg-red-600 hover:bg-red-500 text-white text-xs font-semibold rounded-xl shadow transition cursor-pointer">
+                        เก็บเข้ากระเป๋า
+                    </button>
+                </div>
+
+                <!-- Voucher 3 -->
+                <div class="vip-ticket p-4 rounded-2xl flex items-center justify-between gap-3 transition-all">
+                    <div>
+                        <span class="text-[10px] font-bold tracking-wider uppercase text-red-400">NO. 03 • WISH</span>
+                        <h3 class="font-bold text-base sm:text-lg text-white">คูปองขอพรวิเศษ 1 ข้อ</h3>
+                        <p class="text-xs text-neutral-400">อยากให้เค้าทำอะไรให้ (อะไรก็ได้ 1 อย่าง) สั่งมาได้เลย</p>
+                    </div>
+                    <button onclick="claimVoucher(this, 'คูปองขอพรวิเศษ 1 ข้อ')" class="shrink-0 px-3.5 py-2.5 bg-red-600 hover:bg-red-500 text-white text-xs font-semibold rounded-xl shadow transition cursor-pointer">
+                        เก็บเข้ากระเป๋า
+                    </button>
+                </div>
+
+                <!-- Voucher 4 -->
+                <div class="vip-ticket p-4 rounded-2xl flex items-center justify-between gap-3 transition-all">
+                    <div>
+                        <span class="text-[10px] font-bold tracking-wider uppercase text-amber-400">NO. 04 • PRIORITY</span>
+                        <h3 class="font-bold text-base sm:text-lg text-white">คูปองห้ามงอน / ตามง้อทันที</h3>
+                        <p class="text-xs text-neutral-400">ใช้ได้ตลอดชีพ งอแงเมื่อไหร่กดใช้สิทธิ์นี้ได้ทันที</p>
+                    </div>
+                    <button onclick="claimVoucher(this, 'คูปองห้ามงอน / ตามง้อทันที')" class="shrink-0 px-3.5 py-2.5 bg-red-600 hover:bg-red-500 text-white text-xs font-semibold rounded-xl shadow transition cursor-pointer">
+                        เก็บเข้ากระเป๋า
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="w-full flex items-center justify-between gap-3">
+                <button onclick="goToPage(2)" class="px-5 py-3 bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 text-sm rounded-xl transition cursor-pointer">
+                    ← ย้อนกลับ
+                </button>
+                <button onclick="goToPage(4)" class="flex-1 py-3 px-6 bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 text-white font-semibold text-sm sm:text-base rounded-xl shadow-lg shadow-red-900/30 transition cursor-pointer">
+                    สรุปสิทธิ์ & ลอยโคมอธิษฐาน →
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             หน้า 4: หน้าสุดท้าย & สรุปคูปองที่กดรับ (Final Wish & Lantern Release)
+             ===================================================================== -->
+        <section id="page-4" class="page-section pointer-events-auto flex-col items-center text-center w-full bg-[#120d0f]/92 backdrop-blur-md border border-red-950/70 p-6 sm:p-8 rounded-3xl shadow-2xl">
+            <div class="w-16 h-16 rounded-full bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-3xl mb-4 animate-bounce">
+                🏮
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">
+                Happy 22nd Birthday, ชะเอม!
+            </h2>
+            <p class="text-sm text-neutral-300 mb-5 leading-relaxed">
+                แคปหน้าจอนี้ส่งมาในแชทได้เลยนะ<br>
+                พร้อมพาไปใช้สิทธิ์ทุกข้อแล้วครับ 🫡❤️
+            </p>
+
+            <!-- กล่องคำอวยพรที่จะปรากฏเมื่อกดปล่อยโคม -->
+            <div id="lantern-wish-box" class="hidden w-full bg-gradient-to-br from-red-950/80 via-[#180c10]/90 to-amber-950/60 border border-amber-500/40 rounded-2xl p-4 mb-5 text-center shadow-lg transition-all duration-500">
+                <p class="text-[11px] font-semibold tracking-wider text-amber-300 uppercase mb-1">
+                    ✨ คำอธิษฐานสำหรับชะเอมในวัย 22 ปี ✨
+                </p>
+                <p id="lantern-wish-text" class="text-sm sm:text-base text-white leading-relaxed font-medium">
+                    ขอให้ 22 ขวบของชะเอมมีแต่รอยยิ้มและความสุข สมหวังในทุกเรื่องที่ตั้งใจ ไม่ว่าจะเจอเรื่องอะไรเค้าจะคอยอยู่ข้างๆ เสมอเลยนะ รักชะเอมมากๆ ❤️
+                </p>
+            </div>
+
+            <!-- Summary of Claimed Vouchers -->
+            <div class="w-full bg-[#0a0708]/90 border border-red-900/40 rounded-2xl p-4 mb-6 text-left">
+                <p class="text-xs font-semibold text-amber-400 mb-2 flex items-center justify-between">
+                    <span>🎒 คูปองที่ชะเอมเก็บเข้ากระเป๋า:</span>
+                    <span id="claimed-count" class="bg-red-600/20 text-red-400 px-2 py-0.5 rounded-full">0 ใบ</span>
+                </p>
+                <ul id="claimed-summary-list" class="text-xs sm:text-sm text-neutral-200 space-y-1.5">
+                    <li class="text-neutral-500 italic">ยังไม่ได้กดเลือกคูปองเลย ย้อนกลับไปกดรับก่อนได้นะ!</li>
+                </ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="w-full space-y-3">
+                <button onclick="releaseLanternWithWish()" class="w-full py-3.5 px-6 bg-gradient-to-r from-amber-600 via-red-600 to-rose-700 hover:from-amber-500 hover:to-rose-600 text-white font-semibold rounded-xl shadow-lg shadow-amber-900/30 transition cursor-pointer">
+                    🏮 ปล่อยโคมลอยอธิษฐานขึ้นฟ้า
+                </button>
+                <div class="flex gap-3">
+                    <button onclick="goToPage(3)" class="flex-1 py-2.5 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 text-xs sm:text-sm rounded-xl transition cursor-pointer">
+                        ← เลือกคูปองเพิ่ม
+                    </button>
+                    <button onclick="goToPage(1)" class="flex-1 py-2.5 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-400 text-xs sm:text-sm rounded-xl transition cursor-pointer">
+                        🔄 กลับไปหน้ากาแลคซี
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-30 text-center text-[11px] text-neutral-500 pb-3 pointer-events-none">
+        Made with 🖤 & ❤️ especially for you
+    </footer>
+
+    <!-- =========================================================================
+         [JAVASCRIPT: 3D HEART GALAXY + FLOATING SKY LANTERNS + VOUCHERS]
+         ========================================================================= -->
+    <script>
+        let hasTouchedGalaxy = false;
+
+        // =====================================================================
+        // 1. กาแลคซีหัวใจ 3 มิติ (3D Interactive Heart Galaxy)
+        // =====================================================================
+        const galaxyCanvas = document.getElementById('galaxy-canvas');
+        const gCtx = galaxyCanvas.getContext('2d');
+        let gWidth, gHeight;
+
+        function resizeGalaxy() {
+            gWidth = galaxyCanvas.width = window.innerWidth;
+            gHeight = galaxyCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeGalaxy);
+        resizeGalaxy();
+
+        // โทนสีกาแลคซี 3 แบบ (สลับด้วยการแตะ 2 ครั้ง)
+        const GALAXY_THEMES = [
+            // Theme 0: Crimson Ruby & Warm Gold
+            [
+                { h: 352, s: 95, l: 58 },
+                { h: 342, s: 90, l: 68 },
+                { h: 38,  s: 95, l: 65 },
+                { h: 0,   s: 88, l: 52 }
+            ],
+            // Theme 1: Rose Gold & Champagne
+            [
+                { h: 335, s: 85, l: 74 },
+                { h: 22,  s: 90, l: 72 },
+                { h: 45,  s: 95, l: 78 },
+                { h: 350, s: 80, l: 65 }
+            ],
+            // Theme 2: Cosmic Neon Pink & Violet
+            [
+                { h: 325, s: 98, l: 64 },
+                { h: 285, s: 90, l: 66 },
+                { h: 355, s: 95, l: 60 },
+                { h: 45,  s: 100, l: 72 }
+            ]
+        ];
+        let currentThemeIndex = 0;
+
+        // สร้างอนุภาคดาวรูปหัวใจ 3 มิติ + วงแหวนกาแลคซี + ดาวพื้นหลัง
+        const heartParticles = [];
+        const shockwaves = [];
+        const HEART_COUNT = 850;
+        const RING_COUNT = 260;
+        const STAR_COUNT = 160;
+
+        // อนุภาครูปหัวใจ 3 มิติ (สมการหัวใจพองนูน 3D)
+        for (let i = 0; i < HEART_COUNT; i++) {
+            const t = Math.random() * Math.PI * 2;
+            const fill = Math.pow(Math.random(), 0.42); // กระจายตัวทั้งขอบและข้างในหัวใจ
+            const x2d = 16 * Math.pow(Math.sin(t), 3);
+            const y2d = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            // ความหนา 3 มิติตรงกลางหัวใจ
+            const maxZ = 6.5 * Math.sqrt(Math.max(0, 1 - fill * fill));
+            const z3d = (Math.random() * 2 - 1) * maxZ;
+
+            heartParticles.push({
+                type: 'heart',
+                bx: x2d * fill,
+                by: y2d * fill,
+                bz: z3d,
+                vx: 0,
+                vy: 0,
+                vz: 0,
+                ox: 0,
+                oy: 0,
+                oz: 0,
+                size: Math.random() * 2.2 + 1.1,
+                colorSlot: Math.floor(Math.random() * 4),
+                twinklePhase: Math.random() * Math.PI * 2
+            });
+        }
+
+        // วงแหวนกาแลคซีหมุนรอบหัวใจ
+        for (let i = 0; i < RING_COUNT; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const radius = 19 + Math.random() * 11;
+            const tilt = (Math.random() - 0.5) * 2.2;
+            heartParticles.push({
+                type: 'ring',
+                angle: angle,
+                radius: radius,
+                speed: (0.003 + Math.random() * 0.004) * (i % 2 === 0 ? 1 : -0.6),
+                by: tilt,
+                ox: 0,
+                oy: 0,
+                oz: 0,
+                vx: 0,
+                vy: 0,
+                vz: 0,
+                size: Math.random() * 1.7 + 0.7,
+                colorSlot: Math.floor(Math.random() * 4),
+                twinklePhase: Math.random() * Math.PI * 2
+            });
+        }
+
+        // ดาวระยิบระยับฉากหลัง
+        const bgStars = [];
+        for (let i = 0; i < STAR_COUNT; i++) {
+            bgStars.push({
+                x: Math.random(),
+                y: Math.random(),
+                r: Math.random() * 1.4 + 0.4,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        // ตัวแปรควบคุมการหมุน ซูม และแรงสัมผัส
+        let rotY = 0;
+        let rotX = 0.15;
+        let velY = 0.0055;
+        let velX = 0;
+        let zoomScale = 1.0;
+        let isDragging = false;
+        let isLongPressing = false;
+        let lastPointerX = 0;
+        let lastPointerY = 0;
+        let pointerDownTime = 0;
+        let pointerDownX = 0;
+        let pointerDownY = 0;
+        let lastTapTime = 0;
+        let initialPinchDist = null;
+        let initialZoom = 1.0;
+        let longPressTimer = null;
+
+        const SWEET_MESSAGES = [
+            "รักชะเอมนะ 🖤❤️",
+            "ขอโทษน้าที่ช้า 🥺",
+            "สุขสันต์วันเกิด 22 ขวบ ✨",
+            "อยู่ด้วยกันไปนานๆ นะ 💕",
+            "หัวใจดวงนี้ของชะเอม 🎂",
+            "เธอคือคนพิเศษที่สุด ❤️"
+        ];
+        let sweetMsgIdx = 0;
+
+        const LANTERN_WISHES = [
+            "ขอให้ 22 ขวบของชะเอมมีแต่รอยยิ้มและความสุข สมหวังในทุกเรื่องที่ตั้งใจ ไม่ว่าจะเจอเรื่องอะไรเค้าจะคอยอยู่ข้างๆ เสมอเลยนะ รักชะเอมมากๆ ❤️",
+            "ขอให้ปีที่ 22 เป็นปีที่ใจดีกับชะเอมที่สุด สุขภาพแข็งแรง เหนื่อยน้อยลง ยิ้มเยอะขึ้น และมีเค้าคอยดูแลอยู่ข้างๆ แบบนี้ไปทุกปีเลยนะ 🖤❤️",
+            "ขอให้คำอธิษฐานของชะเอมลอยไปถึงฟ้าและเป็นจริงทุกข้อเลยนะ ขอบคุณที่เกิดมาให้เค้ารัก สุขสันต์วันเกิดวัย 22 ปีครับ 🎂✨"
+        ];
+        let lanternWishIdx = 0;
+
+        function handleFirstGalaxyTouch() {
+            if (!hasTouchedGalaxy) {
+                hasTouchedGalaxy = true;
+                const enterPill = document.getElementById('enter-card-pill');
+                if (enterPill) {
+                    enterPill.classList.remove('hidden');
+                }
+            }
+        }
+
+        function triggerHeartBurst(power = 1.0, clientX = gWidth / 2, clientY = gHeight / 2) {
+            // กระจายอนุภาคดาวหัวใจออกรอบทิศทาง
+            heartParticles.forEach(p => {
+                const force = (0.8 + Math.random() * 1.4) * power;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                p.vx += Math.sin(phi) * Math.cos(theta) * force;
+                p.vy += Math.sin(phi) * Math.sin(theta) * force;
+                p.vz += Math.cos(phi) * force;
+            });
+
+            // เพิ่มคลื่นวงแหวนตรงจุดที่แตะ
+            shockwaves.push({
+                x: clientX,
+                y: clientY,
+                radius: 12,
+                alpha: 0.85
+            });
+
+            // ปล่อยโคมลอยขึ้นฟ้า
+            releaseSkyLanterns(power > 1.3 ? 5 : 2);
+
+            // แสดงข้อความน่ารักลอยขึ้นตรงจุดที่แตะ
+            const toast = document.createElement('div');
+            toast.className = 'galaxy-toast text-xs sm:text-sm font-semibold text-amber-200 bg-[#140a0d]/85 border border-red-500/50 px-3.5 py-1.5 rounded-full shadow-lg';
+            toast.style.left = `${Math.min(window.innerWidth - 80, Math.max(80, clientX))}px`;
+            toast.style.top = `${Math.max(60, clientY - 20)}px`;
+            toast.textContent = SWEET_MESSAGES[sweetMsgIdx % SWEET_MESSAGES.length];
+            sweetMsgIdx++;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 1550);
+        }
+
+        function releaseLanternWithWish() {
+            releaseSkyLanterns(14);
+            const wishBox = document.getElementById('lantern-wish-box');
+            const wishText = document.getElementById('lantern-wish-text');
+            if (wishBox && wishText) {
+                wishText.textContent = LANTERN_WISHES[lanternWishIdx % LANTERN_WISHES.length];
+                lanternWishIdx++;
+                wishBox.classList.remove('hidden');
+            }
+        }
+
+        // รองรับ Multi-Touch (แตะ 1 ครั้ง / ลากหมุน / แตะ 2 ครั้งเปลี่ยนสี / จีบนิ้วซูม / กดค้าง)
+        galaxyCanvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            handleFirstGalaxyTouch();
+
+            if (e.touches.length === 2) {
+                isDragging = false;
+                clearTimeout(longPressTimer);
+                const dx = e.touches[0].clientX - e.touches[1].clientX;
+                const dy = e.touches[0].clientY - e.touches[1].clientY;
+                initialPinchDist = Math.hypot(dx, dy);
+                initialZoom = zoomScale;
+            } else if (e.touches.length === 1) {
+                const t = e.touches[0];
+                isDragging = true;
+                lastPointerX = pointerDownX = t.clientX;
+                lastPointerY = pointerDownY = t.clientY;
+                pointerDownTime = Date.now();
+
+                clearTimeout(longPressTimer);
+                longPressTimer = setTimeout(() => {
+                    isLongPressing = true;
+                }, 420);
+            }
+        }, { passive: false });
+
+        galaxyCanvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            if (e.touches.length === 2 && initialPinchDist) {
+                const dx = e.touches[0].clientX - e.touches[1].clientX;
+                const dy = e.touches[0].clientY - e.touches[1].clientY;
+                const dist = Math.hypot(dx, dy);
+                zoomScale = Math.min(2.1, Math.max(0.55, initialZoom * (dist / initialPinchDist)));
+            } else if (e.touches.length === 1 && isDragging) {
+                const t = e.touches[0];
+                const dx = t.clientX - lastPointerX;
+                const dy = t.clientY - lastPointerY;
+                if (Math.hypot(t.clientX - pointerDownX, t.clientY - pointerDownY) > 10) {
+                    clearTimeout(longPressTimer);
+                }
+                velY = dx * 0.006;
+                velX = dy * 0.006;
+                rotY += velY;
+                rotX = Math.max(-1.1, Math.min(1.1, rotX + velX));
+                lastPointerX = t.clientX;
+                lastPointerY = t.clientY;
+            }
+        }, { passive: false });
+
+        galaxyCanvas.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            clearTimeout(longPressTimer);
+
+            if (isLongPressing) {
+                isLongPressing = false;
+                triggerHeartBurst(1.8, lastPointerX, lastPointerY);
+                isDragging = false;
+                return;
+            }
+
+            if (isDragging && e.changedTouches.length > 0) {
+                const t = e.changedTouches[0];
+                const moveDist = Math.hypot(t.clientX - pointerDownX, t.clientY - pointerDownY);
+                const elapsed = Date.now() - pointerDownTime;
+
+                if (moveDist < 14 && elapsed < 350) {
+                    const now = Date.now();
+                    if (now - lastTapTime < 300) {
+                        // Double Tap: เปลี่ยนโทนสีกาแลคซีหัวใจ
+                        currentThemeIndex = (currentThemeIndex + 1) % GALAXY_THEMES.length;
+                        triggerHeartBurst(1.25, t.clientX, t.clientY);
+                        lastTapTime = 0;
+                    } else {
+                        // Single Tap: แตะกระจายดาวหัวใจ
+                        triggerHeartBurst(1.0, t.clientX, t.clientY);
+                        lastTapTime = now;
+                    }
+                }
+            }
+            isDragging = false;
+            initialPinchDist = null;
+        }, { passive: false });
+
+        // รองรับเมาส์บนคอมพิวเตอร์ด้วย
+        galaxyCanvas.addEventListener('mousedown', (e) => {
+            handleFirstGalaxyTouch();
+            isDragging = true;
+            lastPointerX = pointerDownX = e.clientX;
+            lastPointerY = pointerDownY = e.clientY;
+            pointerDownTime = Date.now();
+            clearTimeout(longPressTimer);
+            longPressTimer = setTimeout(() => { isLongPressing = true; }, 420);
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const dx = e.clientX - lastPointerX;
+            const dy = e.clientY - lastPointerY;
+            if (Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > 8) {
+                clearTimeout(longPressTimer);
+            }
+            velY = dx * 0.005;
+            velX = dy * 0.005;
+            rotY += velY;
+            rotX = Math.max(-1.1, Math.min(1.1, rotX + velX));
+            lastPointerX = e.clientX;
+            lastPointerY = e.clientY;
+        });
+
+        window.addEventListener('mouseup', (e) => {
+            if (!isDragging) return;
+            clearTimeout(longPressTimer);
+            if (isLongPressing) {
+                isLongPressing = false;
+                triggerHeartBurst(1.8, e.clientX, e.clientY);
+                isDragging = false;
+                return;
+            }
+            const moveDist = Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY);
+            if (moveDist < 10) {
+                const now = Date.now();
+                if (now - lastTapTime < 300) {
+                    currentThemeIndex = (currentThemeIndex + 1) % GALAXY_THEMES.length;
+                    triggerHeartBurst(1.25, e.clientX, e.clientY);
+                    lastTapTime = 0;
+                } else {
+                    triggerHeartBurst(1.0, e.clientX, e.clientY);
+                    lastTapTime = now;
+                }
+            }
+            isDragging = false;
+        });
+
+        galaxyCanvas.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            zoomScale = Math.min(2.1, Math.max(0.55, zoomScale - e.deltaY * 0.001));
+        }, { passive: false });
+
+        // Loop วาดกาแลคซีหัวใจ 3 มิติ
+        function renderGalaxy(time) {
+            gCtx.clearRect(0, 0, gWidth, gHeight);
+
+            // วาดดาวพื้นหลัง
+            bgStars.forEach(s => {
+                const alpha = 0.25 + 0.55 * Math.sin(time * 0.002 + s.phase);
+                gCtx.fillStyle = `rgba(255, 220, 225, ${alpha})`;
+                gCtx.beginPath();
+                gCtx.arc(s.x * gWidth, s.y * gHeight, s.r, 0, Math.PI * 2);
+                gCtx.fill();
+            });
+
+            // จังหวะหัวใจเต้นเบาๆ (Heartbeat pulse)
+            const beat = 1 + 0.065 * Math.pow(Math.sin(time * 0.0032), 2);
+            const baseScale = (Math.min(gWidth, gHeight) / 44) * zoomScale * beat;
+            const cx = gWidth / 2;
+            const cy = gHeight / 2 + 10;
+
+            if (!isDragging) {
+                rotY += velY;
+                rotX += velX;
+                // ค่อยๆ คืนค่าความเร็วหมุนนุ่มนวล
+                velY = velY * 0.96 + 0.0055 * 0.04;
+                velX *= 0.94;
+            }
+
+            const cosY = Math.cos(rotY);
+            const sinY = Math.sin(rotY);
+            const cosX = Math.cos(rotX);
+            const sinX = Math.sin(rotX);
+
+            const palette = GALAXY_THEMES[currentThemeIndex];
+            const projected = [];
+
+            for (let i = 0; i < heartParticles.length; i++) {
+                const p = heartParticles[i];
+
+                // คำนวณตำแหน่งฐาน
+                let tx, ty, tz;
+                if (p.type === 'heart') {
+                    tx = p.bx;
+                    ty = p.by;
+                    tz = p.bz;
+                } else {
+                    p.angle += p.speed;
+                    tx = Math.cos(p.angle) * p.radius;
+                    ty = p.by;
+                    tz = Math.sin(p.angle) * p.radius;
+                }
+
+                // ถ้ากดค้างไว้ (Long press) ให้ดูดดาวเข้าจุดศูนย์กลาง
+                if (isLongPressing) {
+                    p.ox += (-tx * 0.75 - p.ox) * 0.08;
+                    p.oy += (-ty * 0.75 - p.oy) * 0.08;
+                    p.oz += (-tz * 0.75 - p.oz) * 0.08;
+                } else {
+                    // แรงสปริงดึงกลับสู่รูปหัวใจ
+                    p.vx += -p.ox * 0.045;
+                    p.vy += -p.oy * 0.045;
+                    p.vz += -p.oz * 0.045;
+                    p.vx *= 0.86;
+                    p.vy *= 0.86;
+                    p.vz *= 0.86;
+                    p.ox += p.vx;
+                    p.oy += p.vy;
+                    p.oz += p.vz;
+                }
+
+                const px = tx + p.ox;
+                const py = ty + p.oy;
+                const pz = tz + p.oz;
+
+                // หมุนแกน Y และแกน X
+                const x1 = px * cosY - pz * sinY;
+                const z1 = pz * cosY + px * sinY;
+                const y2 = py * cosX - z1 * sinX;
+                const z2 = z1 * cosX + py * sinX;
+
+                // Perspective projection
+                const fov = 45;
+                const depth = fov / (fov + z2 + 28);
+                const screenX = cx + x1 * baseScale * depth;
+                const screenY = cy + y2 * baseScale * depth;
+
+                projected.push({
+                    x: screenX,
+                    y: screenY,
+                    z: z2,
+                    r: Math.max(0.6, p.size * depth * 1.45),
+                    color: palette[p.colorSlot],
+                    twinkle: 0.55 + 0.45 * Math.sin(time * 0.004 + p.twinklePhase)
+                });
+            }
+
+            // เรียงลำดับจากไกลมาใกล้เพื่อความมีมิติ
+            projected.sort((a, b) => b.z - a.z);
+
+            gCtx.globalCompositeOperation = 'lighter';
+            for (let i = 0; i < projected.length; i++) {
+                const pt = projected[i];
+                const { h, s, l } = pt.color;
+                gCtx.fillStyle = `hsla(${h}, ${s}%, ${l}%, ${pt.twinkle})`;
+                gCtx.beginPath();
+                gCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+                gCtx.fill();
+            }
+            gCtx.globalCompositeOperation = 'source-over';
+
+            // วาดคลื่นวงแหวนเวลาแตะหัวใจ
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const sw = shockwaves[i];
+                sw.radius += 6;
+                sw.alpha -= 0.024;
+                if (sw.alpha <= 0) {
+                    shockwaves.splice(i, 1);
+                    continue;
+                }
+                gCtx.strokeStyle = `rgba(248, 113, 113, ${sw.alpha})`;
+                gCtx.lineWidth = 2;
+                gCtx.beginPath();
+                gCtx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+                gCtx.stroke();
+            }
+
+            requestAnimationFrame(renderGalaxy);
+        }
+        requestAnimationFrame(renderGalaxy);
+
+        // =====================================================================
+        // 3. ระบบลอยโคมยี่เป็ง (Floating Yi Peng Sky Lanterns)
+        // =====================================================================
+        const lanternCanvas = document.getElementById('lantern-canvas');
+        const lCtx = lanternCanvas.getContext('2d');
+        let lWidth, lHeight;
+
+        function resizeLanterns() {
+            lWidth = lanternCanvas.width = window.innerWidth;
+            lHeight = lanternCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeLanterns);
+        resizeLanterns();
+
+        const skyLanterns = [];
+
+        function releaseSkyLanterns(count = 5) {
+            for (let i = 0; i < count; i++) {
+                skyLanterns.push({
+                    x: Math.random() * lWidth,
+                    y: lHeight + 30 + Math.random() * 140,
+                    scale: 0.55 + Math.random() * 0.65,
+                    vy: 0.75 + Math.random() * 1.1,
+                    swayPhase: Math.random() * Math.PI * 2,
+                    swaySpeed: 0.015 + Math.random() * 0.015,
+                    swayAmp: 0.4 + Math.random() * 0.7,
+                    flickerPhase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function renderLanterns(time) {
+            lCtx.clearRect(0, 0, lWidth, lHeight);
+
+            for (let i = skyLanterns.length - 1; i >= 0; i--) {
+                const ln = skyLanterns[i];
+                ln.y -= ln.vy;
+                ln.swayPhase += ln.swaySpeed;
+                ln.x += Math.sin(ln.swayPhase) * ln.swayAmp;
+
+                if (ln.y < -80) {
+                    skyLanterns.splice(i, 1);
+                    continue;
+                }
+
+                const flicker = 0.85 + 0.15 * Math.sin(time * 0.01 + ln.flickerPhase);
+                const w = 26 * ln.scale;
+                const h = 34 * ln.scale;
+
+                lCtx.save();
+                lCtx.translate(ln.x, ln.y);
+                lCtx.rotate(Math.sin(ln.swayPhase) * 0.06);
+
+                // แสงฟุ้งรอบโคม
+                const grad = lCtx.createRadialGradient(0, 0, 2, 0, 0, w * 2.2);
+                grad.addColorStop(0, `rgba(255, 215, 130, ${0.42 * flicker})`);
+                grad.addColorStop(0.5, `rgba(239, 68, 68, ${0.18 * flicker})`);
+                grad.addColorStop(1, 'rgba(220, 38, 38, 0)');
+                lCtx.fillStyle = grad;
+                lCtx.beginPath();
+                lCtx.arc(0, 0, w * 2.2, 0, Math.PI * 2);
+                lCtx.fill();
+
+                // ตัวโคมทรงสี่เหลี่ยมคางหมูมน
+                const bodyGrad = lCtx.createLinearGradient(0, -h / 2, 0, h / 2);
+                bodyGrad.addColorStop(0, '#dc2626');
+                bodyGrad.addColorStop(0.55, '#f97316');
+                bodyGrad.addColorStop(1, '#fef08a');
+
+                lCtx.fillStyle = bodyGrad;
+                lCtx.beginPath();
+                lCtx.moveTo(-w * 0.45, -h * 0.5);
+                lCtx.lineTo(w * 0.45, -h * 0.5);
+                lCtx.lineTo(w * 0.34, h * 0.5);
+                lCtx.lineTo(-w * 0.34, h * 0.5);
+                lCtx.closePath();
+                lCtx.fill();
+
+                // ดวงไฟด้านล่างโคม
+                lCtx.fillStyle = '#ffffff';
+                lCtx.beginPath();
+                lCtx.arc(0, h * 0.38, 2.5 * ln.scale, 0, Math.PI * 2);
+                lCtx.fill();
+
+                lCtx.restore();
+            }
+
+            requestAnimationFrame(renderLanterns);
+        }
+        requestAnimationFrame(renderLanterns);
+
+        // =====================================================================
+        // 4. ระบบเปลี่ยนหน้าทีละหน้า & คูปอง VIP
+        // =====================================================================
+        const claimedVouchers = [];
+
+        function goToPage(pageNumber) {
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            const target = document.getElementById(`page-${pageNumber}`);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // อัปเดตจุดบอกหน้าด้านบน
+            for (let i = 1; i <= 4; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if (!dot) continue;
+                if (i === pageNumber) {
+                    dot.className = 'w-5 h-2 rounded-full bg-red-600 transition-all';
+                } else {
+                    dot.className = 'w-2 h-2 rounded-full bg-neutral-700 transition-all';
+                }
+            }
+
+            if (pageNumber === 4) {
+                releaseSkyLanterns(8);
+            }
+        }
+
+        function claimVoucher(btnElement, voucherTitle) {
+            if (claimedVouchers.includes(voucherTitle)) return;
+
+            claimedVouchers.push(voucherTitle);
+            btnElement.textContent = 'เก็บแล้ว ✓';
+            btnElement.classList.remove('bg-red-600', 'hover:bg-red-500');
+            btnElement.classList.add('bg-emerald-600', 'cursor-default');
+
+            releaseSkyLanterns(4);
+
+            // อัปเดตหน้าสรุปคูปอง (หน้า 4)
+            const countBadge = document.getElementById('claimed-count');
+            const summaryList = document.getElementById('claimed-summary-list');
+            if (countBadge) countBadge.textContent = `${claimedVouchers.length} ใบ`;
+            if (summaryList) {
+                summaryList.innerHTML = claimedVouchers
+                    .map(v => `<li class="flex items-center gap-2 text-amber-200"><span>✓</span><span>${v}</span></li>`)
+                    .join('');
+            }
+        }
+    </script>
+</body>
+</html>
